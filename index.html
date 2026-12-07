@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Briefing de criação de site</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <div class="layout">
+    <aside class="side">
+      <div class="side__top"><p class="brand" data-brand>LMVM Bureau Digital</p><button type="button" id="themeToggle" class="theme" aria-pressed="false">Tema claro</button></div>
+      <h1>Briefing de criação de site</h1>
+      <p class="side__intro">Quanto mais você nos contar, mais rápido o seu site fica pronto. Campos com * são obrigatórios.</p>
+      <nav class="steps" aria-label="Seções do formulário">
+        <ol id="stepList"></ol>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <form id="briefingForm" novalidate autocomplete="on">
+        <!-- Honeypot anti-spam: humanos não veem -->
+        <div class="hp" aria-hidden="true"><label>Não preencha <input type="text" name="website_hp" tabindex="-1" autocomplete="off"></label></div>
+
+        <section class="block" id="s1" data-title="Dados da empresa">
+          <h2>Dados da empresa</h2>
+          <div class="grid">
+            <div class="field"><label for="razao_social">Razão social *</label><input id="razao_social" name="razao_social" required></div>
+            <div class="field"><label for="nome_comercial">Nome comercial</label><input id="nome_comercial" name="nome_comercial"></div>
+            <div class="field"><label for="cnpj">CNPJ</label><input id="cnpj" name="cnpj" inputmode="numeric" placeholder="00.000.000/0000-00"></div>
+            <div class="field"><label for="responsavel">Responsável pelo projeto *</label><input id="responsavel" name="responsavel" required></div>
+            <div class="field"><label for="telefone">Telefone / WhatsApp *</label><input id="telefone" name="telefone" type="tel" inputmode="tel" placeholder="(79) 90000-0000" required></div>
+            <div class="field"><label for="email">E-mail *</label><input id="email" name="email" type="email" required></div>
+            <div class="field full"><label for="endereco">Endereço completo</label><input id="endereco" name="endereco"></div>
+            <div class="field"><label for="cidade_estado">Cidade / Estado</label><input id="cidade_estado" name="cidade_estado"></div>
+            <div class="field"><label for="horario">Horário de atendimento</label><input id="horario" name="horario" placeholder="Seg a sex, 8h às 18h"></div>
+          </div>
+        </section>
+
+        <section class="block" id="s2" data-title="Sobre a empresa">
+          <h2>Sobre a empresa</h2>
+          <div class="grid">
+            <div class="field full"><label for="o_que_faz">O que a empresa faz?</label><textarea id="o_que_faz" name="o_que_faz" rows="3"></textarea></div>
+            <div class="field full"><label for="historia">História / apresentação da empresa</label><textarea id="historia" name="historia" rows="4"></textarea></div>
+            <div class="field full"><label for="produtos_servicos">Principais produtos ou serviços</label><textarea id="produtos_servicos" name="produtos_servicos" rows="3"></textarea></div>
+            <div class="field full"><label for="diferenciais">Diferenciais da empresa</label><textarea id="diferenciais" name="diferenciais" rows="3"></textarea></div>
+            <div class="field"><label for="publico_alvo">Público-alvo</label><input id="publico_alvo" name="publico_alvo"></div>
+            <div class="field"><label for="regioes">Regiões / cidades onde atende</label><input id="regioes" name="regioes"></div>
+          </div>
+        </section>
+
+        <section class="block" id="s3" data-title="Estrutura do site">
+          <h2>Estrutura desejada para o site</h2>
+          <fieldset class="choices">
+            <legend>Marque as páginas que deseja</legend>
+            <label><input type="checkbox" name="paginas" value="Início"> Início</label>
+            <label><input type="checkbox" name="paginas" value="Sobre nós"> Sobre nós</label>
+            <label><input type="checkbox" name="paginas" value="Serviços"> Serviços</label>
+            <label><input type="checkbox" name="paginas" value="Produtos"> Produtos</label>
+            <label><input type="checkbox" name="paginas" value="Portfólio"> Portfólio</label>
+            <label><input type="checkbox" name="paginas" value="Depoimentos"> Depoimentos</label>
+            <label><input type="checkbox" name="paginas" value="Blog / Notícias"> Blog / Notícias</label>
+            <label><input type="checkbox" name="paginas" value="Contato"> Contato</label>
+            <label><input type="checkbox" name="paginas" value="Trabalhe conosco"> Trabalhe conosco</label>
+            <label><input type="checkbox" name="paginas" value="Área do cliente"> Área do cliente</label>
+            <label><input type="checkbox" name="paginas" value="Orçamento"> Orçamento</label>
+          </fieldset>
+          <div class="field"><label for="paginas_outra">Outra página</label><input id="paginas_outra" name="paginas_outra"></div>
+        </section>
+
+        <section class="block" id="s4" data-title="Identidade visual">
+          <h2>Identidade visual e referências</h2>
+          <div class="grid">
+            <div class="field"><label for="cores">Cores principais da marca</label><input id="cores" name="cores" placeholder="Ex.: azul #1F3A93 e branco"></div>
+            <div class="field"><label for="fontes">Fontes / tipografia (se houver)</label><input id="fontes" name="fontes"></div>
+            <div class="field full"><label for="refs_gosta">Site(s) de referência que você gosta</label><textarea id="refs_gosta" name="refs_gosta" rows="2" placeholder="Cole os links"></textarea></div>
+            <div class="field full"><label for="refs_concorrentes">Sites de concorrentes / referências do segmento</label><textarea id="refs_concorrentes" name="refs_concorrentes" rows="2"></textarea></div>
+            <div class="field"><label for="estilo">Estilo desejado</label><input id="estilo" name="estilo" placeholder="Moderno, elegante, simples..."></div>
+            <div class="field"><label for="nao_deseja">O que NÃO deseja no site?</label><input id="nao_deseja" name="nao_deseja"></div>
+          </div>
+        </section>
+
+        <section class="block" id="s5" data-title="Materiais">
+          <h2>Materiais que você vai enviar</h2>
+          <p class="hint">Marque o que você já tem. O envio dos arquivos é combinado com a nossa equipe por WhatsApp ou e-mail.</p>
+          <fieldset class="choices">
+            <legend class="sr">Materiais</legend>
+            <label><input type="checkbox" name="materiais" value="Logo em boa qualidade (PNG ou SVG)"> Logo em boa qualidade (PNG ou SVG)</label>
+            <label><input type="checkbox" name="materiais" value="Fotos da empresa"> Fotos da empresa</label>
+            <label><input type="checkbox" name="materiais" value="Fotos de produtos e serviços"> Fotos de produtos e serviços</label>
+            <label><input type="checkbox" name="materiais" value="Vídeos"> Vídeos</label>
+            <label><input type="checkbox" name="materiais" value="Textos institucionais"> Textos institucionais</label>
+            <label><input type="checkbox" name="materiais" value="Manual da marca"> Manual da marca</label>
+            <label><input type="checkbox" name="materiais" value="Outros materiais"> Outros materiais relevantes</label>
+          </fieldset>
+        </section>
+
+        <section class="block" id="s6" data-title="Contatos e integrações">
+          <h2>Contatos e integrações</h2>
+          <div class="grid">
+            <div class="field"><label for="whatsapp_site">WhatsApp que aparecerá no site</label><input id="whatsapp_site" name="whatsapp_site" type="tel"></div>
+            <div class="field"><label for="email_formulario">E-mail para receber mensagens do formulário</label><input id="email_formulario" name="email_formulario" type="email"></div>
+            <div class="field"><label for="instagram">Instagram</label><input id="instagram" name="instagram" placeholder="@usuario"></div>
+            <div class="field"><label for="facebook">Facebook / outras redes sociais</label><input id="facebook" name="facebook"></div>
+            <div class="field"><label for="google_maps">Link do Google Maps</label><input id="google_maps" name="google_maps" type="url"></div>
+            <div class="field"><label for="catalogo">Link de catálogo / loja / sistema</label><input id="catalogo" name="catalogo" type="url"></div>
+          </div>
+          <fieldset class="choices inline">
+            <legend>Deseja integração com WhatsApp?</legend>
+            <label><input type="radio" name="integra_whatsapp" value="Sim"> Sim</label>
+            <label><input type="radio" name="integra_whatsapp" value="Não"> Não</label>
+          </fieldset>
+          <fieldset class="choices inline">
+            <legend>Deseja formulário de orçamento?</legend>
+            <label><input type="radio" name="form_orcamento" value="Sim"> Sim</label>
+            <label><input type="radio" name="form_orcamento" value="Não"> Não</label>
+          </fieldset>
+        </section>
+
+        <section class="block" id="s7" data-title="Domínio e ferramentas">
+          <h2>Domínio, hospedagem e ferramentas</h2>
+          <div class="grid">
+            <div class="field"><label for="dominio">Domínio atual (se houver)</label><input id="dominio" name="dominio" placeholder="minhaempresa.com.br"></div>
+            <div class="field"><label for="hospedagem">Hospedagem atual (se houver)</label><input id="hospedagem" name="hospedagem"></div>
+            <div class="field"><label for="google_business">Google Business Profile</label><input id="google_business" name="google_business" placeholder="Link ou “não tenho”"></div>
+            <div class="field"><label for="google_analytics">Google Analytics</label><input id="google_analytics" name="google_analytics"></div>
+            <div class="field"><label for="search_console">Google Search Console</label><input id="search_console" name="search_console"></div>
+            <div class="field"><label for="outros_sistemas">Outros sistemas / integrações</label><input id="outros_sistemas" name="outros_sistemas"></div>
+          </div>
+        </section>
+
+        <section class="block" id="s8" data-title="Funcionalidades">
+          <h2>Funcionalidades especiais</h2>
+          <div class="field">
+            <label for="funcionalidades">Descreva o que o site precisa fazer além de apresentar a empresa</label>
+            <textarea id="funcionalidades" name="funcionalidades" rows="4" placeholder="Agendamento, área restrita, catálogo, pagamentos, mapa, blog, automações..."></textarea>
+          </div>
+        </section>
+
+        <section class="block" id="s9" data-title="Objetivo">
+          <h2>Objetivo principal do site</h2>
+          <div class="field">
+            <label for="objetivo">Qual é o principal resultado que você espera do site?</label>
+            <textarea id="objetivo" name="objetivo" rows="3"></textarea>
+          </div>
+        </section>
+
+        <section class="block" id="s10" data-title="Prazo e aprovação">
+          <h2>Prazo e aprovação</h2>
+          <div class="grid">
+            <div class="field"><label for="data_entrega">Data desejada para entrega</label><input id="data_entrega" name="data_entrega" type="date"></div>
+            <div class="field"><label for="data_importante">Data importante / lançamento</label><input id="data_importante" name="data_importante"></div>
+            <div class="field"><label for="aprovador">Quem aprova o site?</label><input id="aprovador" name="aprovador"></div>
+            <div class="field"><label for="contato_aprovador">E-mail / WhatsApp de quem aprova</label><input id="contato_aprovador" name="contato_aprovador"></div>
+          </div>
+        </section>
+
+        <section class="block" id="s11" data-title="Observações">
+          <h2>Observações adicionais</h2>
+          <div class="field"><label class="sr" for="observacoes">Observações</label><textarea id="observacoes" name="observacoes" rows="4"></textarea></div>
+        </section>
+
+        <div class="submit">
+          <p id="status" role="status" aria-live="polite"></p>
+          <button type="submit" id="submitBtn">Enviar briefing</button>
+        </div>
+      </form>
+
+      <div class="done" id="done" hidden>
+        <h2>Briefing recebido</h2>
+        <p>Obrigado! A nossa equipe vai analisar suas respostas e entrar em contato pelo e-mail ou WhatsApp informado.</p>
+        <button type="button" id="pdfBtn" class="pdf-btn">Baixar cópia em PDF</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/vendor/jspdf.umd.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

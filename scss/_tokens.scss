@@ -1,0 +1,18 @@
+// Cores vêm de variáveis CSS, definidas por tema em main.scss.
+$paper: var(--paper);
+$surface: var(--surface);
+$ink: var(--ink);
+$muted: var(--muted);
+$line: var(--line);
+$cobalt: var(--accent);          // dourado (preenchimentos, bordas)
+$cobalt-dark: var(--accent-hover);
+$gold-text: var(--accent-text);  // dourado legível como texto
+$danger: var(--danger);
+$ok: var(--ok);
+
+$font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$font-head: 'Montserrat', 'Inter', system-ui, sans-serif;
+$radius: 6px;
+$bp-md: 900px;
+
+@mixin md-down { @media (max-width: #{$bp-md}) { @content; } }
